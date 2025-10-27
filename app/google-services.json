@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "626024332303",
+    "project_id": "syncbet-b26c7",
+    "storage_bucket": "syncbet-b26c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:626024332303:android:2f1048953fc6db8792777a",
+        "android_client_info": {
+          "package_name": "com.syynccbett"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVDkuTwcws3hXA2zotm1K1LM_3aucbLvI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
