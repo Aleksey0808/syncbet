@@ -24,7 +24,6 @@
         "NSCameraUsageDescription": "This app requires access to the camera to be used inside WebView.",
         "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
         "UIBackgroundModes": ["remote-notification"],
-        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized notifications.",
         "UIUserNotificationSettings": true,
         "SKAdNetworkItems": [
           {
