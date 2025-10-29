@@ -7,7 +7,11 @@ import {
   StyleSheet,
   Dimensions,
   Image,
-  TextInput
+  TextInput,
+  TouchableWithoutFeedback, 
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../components/Header';
@@ -38,6 +42,12 @@ const MorningScreen = ({ navigation, route }) => {
     >
       <Header navigation={navigation} />
       <SafeAreaView style={styles.container}>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+          <KeyboardAvoidingView
+            style={{ flex: 1, alignItems: 'center', }}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0}
+          >
         <Image style={styles.startLeft} source={require('../../assets/startLeft.png')} />
         <Image style={styles.startRight} source={require('../../assets/startRight.png')} />
         <Text style={styles.title}>Morning Reflection</Text>
@@ -51,9 +61,14 @@ const MorningScreen = ({ navigation, route }) => {
           textAlignVertical="top" 
           textAlign="left"
         />
-        <TouchableOpacity style={styles.saveButton} onPress={onSave}>
-          <Image source={require('../../assets/add/save.png')} />
-        </TouchableOpacity>
+        
+        </KeyboardAvoidingView>
+          </TouchableWithoutFeedback>
+          <View style={styles.saveButton}>
+          <TouchableOpacity onPress={onSave}>
+            <Image source={require('../../assets/add/save.png')} />
+          </TouchableOpacity>
+        </View>
       </SafeAreaView>
     </ImageBackground>
   );
@@ -68,17 +83,17 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    alignItems: 'center',
+    // alignItems: 'center',
     
   },
   startRight: {
     position: 'absolute',
-    top: 60,
+    top: 10,
     right: 20,
   },
   startLeft: {
     position: 'absolute',
-    top: 60,
+    top: 10,
     left: 20,
   },
   title: {
@@ -109,7 +124,9 @@ const styles = StyleSheet.create({
   },
   saveButton: {
     marginTop: 'auto',
-    marginBottom: 60
+    marginBottom: 60,
+    width: '100%',
+    alignItems: 'center'
   },
 });
 

@@ -7,7 +7,11 @@ import {
   StyleSheet,
   Dimensions,
   Image,
-  TextInput
+  TextInput,
+  TouchableWithoutFeedback, 
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../components/Header';
@@ -43,6 +47,12 @@ const AddDreamScreen = ({ navigation, route }) => {
     >
       <Header navigation={navigation} />
       <SafeAreaView style={styles.container}>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+        <KeyboardAvoidingView
+          style={{ flex: 1, alignItems: 'center', }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0}
+        >
         <Text style={styles.title}>Write your Dream</Text>
         <TextInput
           style={styles.inputTitle}
@@ -73,7 +83,10 @@ const AddDreamScreen = ({ navigation, route }) => {
         <TouchableOpacity style={styles.saveButton} onPress={onSave}>
           <Image source={require('../../assets/add/save.png')} />
         </TouchableOpacity>
+        </KeyboardAvoidingView>
+      </TouchableWithoutFeedback>
       </SafeAreaView>
+      
     </ImageBackground>
   );
 };
@@ -87,7 +100,7 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    alignItems: 'center',
+    // alignItems: 'center',
     
   },
   title: {
