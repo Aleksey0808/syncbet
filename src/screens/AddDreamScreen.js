@@ -47,12 +47,13 @@ const AddDreamScreen = ({ navigation, route }) => {
     >
       <Header navigation={navigation} />
       <SafeAreaView style={styles.container}>
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <KeyboardAvoidingView
-          style={{ flex: 1, alignItems: 'center', }}
+          style={{ flex: 1, alignItems: 'center' }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0}
         >
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+          <View style={{ flex: 1, alignItems: 'center', width: '100%' }}>
         <Text style={styles.title}>Write your Dream</Text>
         <TextInput
           style={styles.inputTitle}
@@ -60,16 +61,22 @@ const AddDreamScreen = ({ navigation, route }) => {
           placeholderTextColor={'#fff'}
           onChangeText={setTitle}
           value={title}
+          returnKeyType="done"
+          onSubmitEditing={Keyboard.dismiss}
         />
+
         <TextInput
-          style={[styles.inputTitle, {height: 290}]}
+          style={[styles.inputTitle, { height: 290 }]}
           placeholder='Description'
           placeholderTextColor={'#fff'}
           onChangeText={setText}
           multiline
           value={text}
-          textAlignVertical="top" 
+          textAlignVertical="top"
           textAlign="left"
+          blurOnSubmit={true}
+          returnKeyType="done"
+          onSubmitEditing={Keyboard.dismiss}
         />
         <View style={styles.wrapperIcon}>
           {smileIcon.map((item) => {
@@ -83,8 +90,9 @@ const AddDreamScreen = ({ navigation, route }) => {
         <TouchableOpacity style={styles.saveButton} onPress={onSave}>
           <Image source={require('../../assets/add/save.png')} />
         </TouchableOpacity>
-        </KeyboardAvoidingView>
-      </TouchableWithoutFeedback>
+        </View>
+        </TouchableWithoutFeedback>
+      </KeyboardAvoidingView>
       </SafeAreaView>
       
     </ImageBackground>

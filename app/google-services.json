@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "626024332303",
-    "project_id": "syncbet-b26c7",
-    "storage_bucket": "syncbet-b26c7.firebasestorage.app"
+    "project_number": "265899371777",
+    "project_id": "joinbet-9d31d",
+    "storage_bucket": "joinbet-9d31d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:626024332303:android:2f1048953fc6db8792777a",
+        "mobilesdk_app_id": "1:265899371777:android:22cd4b571443e7ba387f00",
         "android_client_info": {
-          "package_name": "com.syynccbett"
+          "package_name": "com.jooinnbett"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAVDkuTwcws3hXA2zotm1K1LM_3aucbLvI"
+          "current_key": "AIzaSyBLyM6HCOIFWeB3HfUbYlX4ZRMtQxRTMLk"
         }
       ],
       "services": {

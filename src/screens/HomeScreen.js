@@ -20,7 +20,7 @@ const HomeScreen = ({ navigation }) => {
   // console.log('reminders', reminders);
 
   const handleTermsPress = () => {
-      Linking.openURL('https://savetra.digital/syncbet-policy'); 
+      Linking.openURL('https://invesiq.xyz/highbet-policy'); 
     };
 
   return (

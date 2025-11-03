@@ -67,6 +67,7 @@ const NotificationHandler = () => {
 };
 
 export default function App() {
+  
   useEffect(() => {
     (async () => {
       const { status } = await Notifications.requestPermissionsAsync();
