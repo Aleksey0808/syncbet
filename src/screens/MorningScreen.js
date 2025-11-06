@@ -43,12 +43,12 @@ const MorningScreen = ({ navigation, route }) => {
       <Header navigation={navigation} />
       <SafeAreaView style={styles.container}>
         <KeyboardAvoidingView
-                  style={{ flex: 1, alignItems: 'center' }}
-                  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                  keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0}
-                >
-                <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-                  <View style={{ flex: 1, alignItems: 'center', width: '100%' }}>
+          style={{ flex: 1, alignItems: 'center' }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 100 : 0}
+        >
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+          <View style={{ flex: 1, alignItems: 'center', width: '100%' }}>
         <Image style={styles.startLeft} source={require('../../assets/startLeft.png')} />
         <Image style={styles.startRight} source={require('../../assets/startRight.png')} />
         <Text style={styles.title}>Morning Reflection</Text>
@@ -64,8 +64,8 @@ const MorningScreen = ({ navigation, route }) => {
         />
         
         </View>
-                </TouchableWithoutFeedback>
-              </KeyboardAvoidingView>
+          </TouchableWithoutFeedback>
+        </KeyboardAvoidingView>
           <View style={styles.saveButton}>
           <TouchableOpacity onPress={onSave}>
             <Image source={require('../../assets/add/save.png')} />

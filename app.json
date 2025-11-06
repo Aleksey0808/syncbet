@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "SyncB",  
+    "name": "SyncB",
     "slug": "syncbet",
     "scheme": "syncbet",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "default",
     "permissions": [
-      "NOTIFICATIONS"   
+      "NOTIFICATIONS"
     ],
     "icon": "./assets/logoIos.png",
     "userInterfaceStyle": "light",
@@ -18,12 +18,15 @@
     },
     "ios": {
       "supportsTablet": false,
+      "googleServicesFile": "./app/GoogleService-Info.plist",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
         "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
-        "NSCameraUsageDescription": "This app requires access to the camera to be used inside WebView.",
-        "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
-        "UIBackgroundModes": ["remote-notification"],
+        "NSCameraUsageDescription": "This app requires access to your camera to take photos.",
+        "UIBackgroundModes": [
+          "remote-notification"
+        ],
+        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized notifications.",
         "UIUserNotificationSettings": true,
         "SKAdNetworkItems": [
           {
@@ -62,12 +65,19 @@
         "WAKE_LOCK",
         "RECEIVE_BOOT_COMPLETED",
         "POST_NOTIFICATIONS"
-      ]
+      ],
+      "googleServicesFile": "./app/google-services.json"
     },
     "web": {
       "favicon": "./assets/logoIos.png"
     },
     "plugins": [
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
       [
         "expo-build-properties",
         {
@@ -79,18 +89,39 @@
           },
           "android": {
             "enableProguardInReleaseBuilds": true,
+            "extraGradlePlugins": {
+              "com.google.gms.google-services": "4.4.2"
+            },
+            "extraAppGradlePlugins": [
+              "com.google.gms.google-services"
+            ],
+            "extraDependencies": [
+              "implementation platform('com.google.firebase:firebase-bom:33.3.0')",
+              "implementation 'com.google.firebase:firebase-analytics'"
+            ],
             "enableMinifyInReleaseBuilds": true
           }
         }
-      ]
+      ],
+      "react-native-appsflyer"
     ],
     "extra": {
       "eas": {
-        "projectId": "3667183f-20b4-4cea-93b3-afb2cf278fbb",
+        "projectId": "a55533da-0bfe-4b4e-9245-028b02928722",
         "build": {
           "experimental": {
             "ios": {
-              "appExtensions": []
+              "appExtensions": [
+                {
+                  "targetName": "OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.syynccb.OneSignalNotificationServiceExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.syynccb.onesignal"
+                    ]
+                  }
+                }
+              ]
             }
           }
         }
@@ -101,7 +132,7 @@
       "requestHeaders": {
         "expo-channel-name": "syncbet"
       },
-      "url": "https://u.expo.dev/3667183f-20b4-4cea-93b3-afb2cf278fbb"
+      "url": "https://u.expo.dev/a55533da-0bfe-4b4e-9245-028b02928722"
     }
   }
 }

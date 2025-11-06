@@ -20,7 +20,7 @@ const HomeScreen = ({ navigation }) => {
   // console.log('reminders', reminders);
 
   const handleTermsPress = () => {
-      Linking.openURL('https://invesiq.xyz/highbet-policy'); 
+      Linking.openURL('https://profithub.click/syncb-policy'); 
     };
 
   return (
